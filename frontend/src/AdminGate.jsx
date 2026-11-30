@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { API, apiJson, getAdminKey, setAdminKey } from "./api.js";
 import "./service.css";
 
-// Shows a small sign-in box only when the backend has AUTOGUARD_ADMIN_KEY set.
+// Shows a small sign in box only when the backend has AUTOGUARD_ADMIN_KEY set.
 // Otherwise it renders the dashboard immediately, exactly as before.
 export default function AdminGate({ children }) {
   const [state, setState] = useState("checking"); // checking | open | locked
