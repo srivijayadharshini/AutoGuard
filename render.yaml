@@ -1,0 +1,25 @@
+# Render blueprint. A persistent disk (needed to keep SQLite data) requires a paid instance type.
+# Render's free tier also blocks outbound SMTP - use RESEND_API_KEY for email there.
+services:
+  - type: web
+    name: autoguard
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: autoguard-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: AUTOGUARD_PUBLIC_URL
+        sync: false   # set to https://<your-service>.onrender.com after first deploy
+      - key: AUTOGUARD_ADMIN_KEY
+        generateValue: true
+      - key: AUTOGUARD_DEMO_TOOLS
+        value: "0"
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: AUTOGUARD_SERVICE_CENTER_EMAIL
+        sync: false

@@ -1,0 +1,17 @@
+services:
+  autoguard:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Address owners will open from the email links. Change to your real URL when deployed.
+      AUTOGUARD_PUBLIC_URL: ${AUTOGUARD_PUBLIC_URL:-http://localhost:8000}
+    volumes:
+      - autoguard-data:/data
+    restart: unless-stopped
+
+volumes:
+  autoguard-data:
